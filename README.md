@@ -150,7 +150,6 @@ Associate Professor, Department of Computer Engineering
 ## 📚 Project Information
 
 - **Project Name:** SmartAgri – An Integrated Farmer Assistance Portal
-- **Project Type:** Final Year B.Tech Project – Stage I
 - **Domain:** Artificial Intelligence, Machine Learning and Smart Agriculture
 - **Institution:** Sanjivani College of Engineering, Kopargaon
 
