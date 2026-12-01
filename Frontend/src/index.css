@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --agri-primary: #059669;
+  --agri-primary-dark: #047857;
+  --agri-primary-deep: #064e3b;
+  --agri-primary-light: #d1fae5;
+  --agri-gold: #d97706;
+  --agri-gold-dark: #b45309;
+  --agri-gold-light: #fef3c7;
+  --agri-sky: #0284c7;
+  --agri-sky-light: #e0f2fe;
+  --agri-bg: #f8fafc;
+  --agri-card-bg: #ffffff;
+  --agri-text-dark: #0f172a;
+  --agri-text-muted: #475569;
+  --agri-text-subtle: #64748b;
+  --agri-border: rgba(226, 232, 240, 0.9);
+  --agri-radius-sm: 12px;
+  --agri-radius-md: 18px;
+  --agri-radius-lg: 24px;
+  --agri-shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  --agri-shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  --agri-shadow-lg: 0 20px 40px -15px rgba(5, 150, 105, 0.14), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+  --agri-shadow-glow: 0 0 25px rgba(5, 150, 105, 0.3);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--agri-bg);
+  color: var(--agri-text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Live Scrolling Market Ticker */
+.ticker-wrapper {
+  background: linear-gradient(90deg, #064e3b 0%, #047857 100%);
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 6px rgba(0,0,0,0.15);
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: ticker 35s linear infinite;
+  padding-left: 100%;
+}
+
+.ticker-content:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Glassmorphism Navbar */
+.agri-navbar {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--agri-border);
+  transition: all 0.3s ease;
+  z-index: 1030;
+}
+
+.scheme-hero,
+.scheme-detail-hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.88), transparent 28%),
+    linear-gradient(120deg, #ecfdf5 0%, #f0fdf4 48%, #dcfce7 100%);
+  border: 1px solid rgba(5, 150, 105, 0.12);
+}
+
+.scheme-hero-illustration {
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  line-height: 1.2;
+  padding: 1.5rem 0;
+}
+
+.scheme-category-scroller {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.25rem 0 0.75rem;
+  scrollbar-width: thin;
+}
+
+.scheme-category-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.scheme-category-button:hover {
+  border-color: var(--agri-primary);
+  color: var(--agri-primary-dark);
+  transform: translateY(-1px);
+}
+
+.scheme-category-button.active {
+  border-color: var(--agri-primary-dark);
+  background: var(--agri-primary-dark);
+  color: #fff;
+}
+
+.scheme-category-button:focus-visible,
+.scheme-card a:focus-visible,
+.scheme-card button:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 3px;
+}
+
+.scheme-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scheme-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.1) !important;
+}
+
+@media (max-width: 575.98px) {
+  .scheme-hero,
+  .scheme-detail-hero {
+    border-radius: 1.5rem !important;
+  }
+
+  .scheme-hero-illustration {
+    padding: 0.5rem 0;
+  }
+}
+
+/* Modern Card Styling */
+.agri-card {
+  background: var(--agri-card-bg);
+  border-radius: var(--agri-radius-md);
+  border: 1px solid var(--agri-border);
+  box-shadow: var(--agri-shadow-md);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.agri-card:hover {
+  border-color: rgba(5, 150, 105, 0.35);
+  box-shadow: var(--agri-shadow-lg);
+}
+
+.agri-card-interactive {
+  cursor: pointer;
+}
+.agri-card-interactive:hover {
+  transform: translateY(-4px);
+}
+
+/* Hero Banners */
+.agri-hero-banner {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%);
+  border-radius: var(--agri-radius-lg);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px -10px rgba(6, 78, 59, 0.3);
+}
+
+.agri-hero-banner::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+
+/* Farmer Friendly Premium Buttons */
+.btn-agri-primary {
+  background: linear-gradient(135deg, var(--agri-primary), var(--agri-primary-dark));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.btn-agri-primary:hover {
+  background: linear-gradient(135deg, var(--agri-primary-dark), #03543f);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.45);
+}
+
+.btn-agri-gold {
+  background: linear-gradient(135deg, #f59e0b, var(--agri-gold));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.btn-agri-gold:hover {
+  background: linear-gradient(135deg, var(--agri-gold), var(--agri-gold-dark));
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.45);
+}
+
+.btn-agri-outline {
+  border: 2px solid var(--agri-primary);
+  color: var(--agri-primary);
+  background: transparent;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-agri-outline:hover {
+  background: var(--agri-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Badges */
+.agri-badge {
+  padding: 0.45rem 0.95rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+.agri-badge-green {
+  background-color: var(--agri-primary-light);
+  color: var(--agri-primary-dark);
+}
+
+.agri-badge-gold {
+  background-color: var(--agri-gold-light);
+  color: var(--agri-gold-dark);
+}
+
+.agri-badge-sky {
+  background-color: var(--agri-sky-light);
+  color: var(--agri-sky);
+}
+
+/* Quick Pill Selector Chips */
+.pill-chip {
+  background: #ffffff;
+  border: 2px solid var(--agri-border);
+  color: var(--agri-text-dark);
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-chip:hover {
+  border-color: var(--agri-primary);
+  color: var(--agri-primary);
+  background: var(--agri-primary-light);
+}
+
+.pill-chip.active {
+  background: var(--agri-primary);
+  border-color: var(--agri-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+/* Table Styling */
+.agri-table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.agri-table tbody tr {
+  background: #ffffff;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.agri-table tbody tr:hover {
+  transform: scale(1.005);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.agri-table td {
+  padding: 1.1rem 1.25rem;
+  border: none;
+}
+
+.agri-table td:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+
+.agri-table td:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Range Slider */
+.form-range::-webkit-slider-thumb {
+  background: var(--agri-primary);
+  box-shadow: 0 0 10px rgba(5, 150, 105, 0.5);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--agri-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--agri-primary);
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+}
+
+/* Mic pulse animation */
+@keyframes micPulse {
+  0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6); }
+  70% { box-shadow: 0 0 0 18px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+.mic-active {
+  animation: micPulse 1.8s infinite;
+}
+
+/* Spin Utility */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Utility classes */
+.hover-top {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-top:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--agri-shadow-lg);
+}
+
+.max-w-7xl {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mobile Touch Targets */
+@media (max-width: 768px) {
+  .btn, .form-select, .form-control {
+    min-height: 50px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,136 @@
+.disease-page {
+  --disease-ink: #17342a;
+  --disease-green: #256c4c;
+  --disease-mint: #e5f1e9;
+  --disease-line: #d6e2d9;
+  min-height: 100vh;
+  color: var(--disease-ink);
+  background-color: #f5f7f1;
+  background-image: radial-gradient(#b8cdbd 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.disease-topbar {
+  height: 68px;
+  padding: 0 clamp(18px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--disease-line);
+}
+
+.disease-back,
+.disease-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--disease-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.disease-back:hover { color: var(--disease-green); }
+.disease-brand { gap: 10px; }
+.disease-brand span:first-child { font-family: 'Outfit', sans-serif; font-size: 1.12rem; font-weight: 800; color: var(--disease-green); }
+.disease-brand span:last-child { padding-left: 10px; border-left: 1px solid var(--disease-line); color: #708178; font-size: 0.75rem; font-weight: 600; }
+
+.disease-layout {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(38px, 7vh, 76px) 0 24px;
+  animation: disease-appear 500ms ease-out both;
+}
+
+.disease-heading { max-width: 680px; margin-bottom: 31px; }
+.disease-kicker { display: flex; align-items: center; gap: 9px; color: #728379; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; }
+.disease-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #d67a37; box-shadow: 0 0 0 4px #f3e4d5; }
+.disease-heading h1 { margin: 14px 0 12px; font: 700 clamp(2.35rem, 5vw, 3.55rem)/1.05 'Outfit', sans-serif; letter-spacing: 0; }
+.disease-heading h1 em { color: var(--disease-green); font-style: normal; }
+.disease-heading p { max-width: 560px; margin: 0; color: #68776e; font-size: 0.98rem; line-height: 1.7; }
+
+.disease-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 18px; align-items: stretch; }
+.disease-upload-panel,
+.disease-result-panel { min-width: 0; padding: 24px; border: 1px solid var(--disease-line); border-radius: 7px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 12px 35px rgba(26, 60, 40, 0.055); }
+.disease-panel-title { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 18px; }
+.disease-panel-title > div { display: flex; align-items: center; gap: 11px; }
+.disease-step { color: #a5b3a9; font: 700 0.72rem 'Outfit', sans-serif; }
+.disease-panel-title h2 { margin: 0; font: 650 1.08rem 'Outfit', sans-serif; letter-spacing: 0; }
+.disease-file-input { display: none; }
+
+.disease-dropzone { width: 100%; min-height: 267px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px dashed #aac1af; border-radius: 5px; background: #f8faf7; color: var(--disease-ink); cursor: pointer; text-align: center; transition: background 160ms ease, border-color 160ms ease; }
+.disease-dropzone:hover { border-color: var(--disease-green); background: #f0f6f1; }
+.disease-upload-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 3px; border-radius: 50%; color: var(--disease-green); background: var(--disease-mint); }
+.disease-dropzone strong { font: 650 1rem 'Outfit', sans-serif; }
+.disease-dropzone > span:nth-of-type(2) { color: #859188; font-size: 0.75rem; }
+.disease-browse { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; padding: 9px 13px; border-radius: 4px; background: var(--disease-green); color: white; font-size: 0.8rem; font-weight: 700; }
+
+.disease-preview-wrap { display: flex; flex-direction: column; gap: 10px; }
+.disease-preview { width: 100%; height: 223px; object-fit: contain; background: #edf2ed; border-radius: 4px; }
+.disease-file-meta { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--disease-green); font-size: 0.76rem; }
+.disease-file-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.disease-icon-button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--disease-line); border-radius: 4px; background: white; color: #6b7d71; cursor: pointer; }
+.disease-submit { width: 100%; min-height: 46px; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 4px; background: var(--disease-green); color: white; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background 150ms ease; }
+.disease-submit:hover:not(:disabled) { background: #1d583c; }
+.disease-submit:disabled { background: #a9b9ad; cursor: not-allowed; }
+.disease-privacy { margin: 11px 0 0; color: #87948b; text-align: center; font-size: 0.7rem; }
+.disease-error { margin: 12px 0 0; color: #a63d32; font-size: 0.8rem; }
+.disease-spinner { animation: disease-spin 1s linear infinite; }
+
+.disease-result-panel { display: flex; flex-direction: column; }
+.disease-result-tag { padding: 5px 7px; border-radius: 3px; background: #e7f1e9; color: #467354; font-size: 0.59rem; font-weight: 800; letter-spacing: 0.08em; }
+.disease-empty-state { flex: 1; min-height: 268px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px; text-align: center; }
+.disease-leaf-mark { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 14px; border-radius: 50%; background: #f0f3ed; color: #91a194; font-size: 1.8rem; }
+.disease-empty-state strong { font: 650 0.97rem 'Outfit', sans-serif; }
+.disease-empty-state span { max-width: 240px; margin-top: 6px; color: #87948b; font-size: 0.77rem; line-height: 1.55; }
+.disease-result-content { padding-top: 7px; animation: disease-appear 260ms ease-out both; }
+.disease-result-label { color: #819086; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; }
+.disease-result-content h3 { margin: 8px 0 24px; color: var(--disease-green); font: 700 1.6rem 'Outfit', sans-serif; text-transform: capitalize; letter-spacing: 0; overflow-wrap: anywhere; }
+.disease-confidence-row { display: flex; justify-content: space-between; gap: 14px; color: #67776c; font-size: 0.78rem; }
+.disease-confidence-row strong { color: var(--disease-ink); font-size: 0.85rem; }
+.disease-confidence-track { height: 7px; margin-top: 9px; overflow: hidden; border-radius: 8px; background: #e9eee9; }
+.disease-confidence-track span { display: block; height: 100%; border-radius: inherit; background: #4e9164; transition: width 450ms ease; }
+.disease-alternatives { margin-top: 24px; padding-top: 17px; border-top: 1px solid #e8eee9; }
+.disease-alternatives h4 { margin: 0 0 11px; color: #859188; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+.disease-alternative { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: #57685d; font-size: 0.78rem; text-transform: capitalize; }
+.disease-alternative strong { flex-shrink: 0; color: #75877a; font-size: 0.75rem; }
+.disease-treatment { margin-top: 18px; padding-top: 17px; border-top: 1px solid #e8eee9; }
+.disease-treatment > h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 11px; color: var(--disease-green); font: 650 0.95rem 'Outfit', sans-serif; letter-spacing: 0; }
+.disease-treatment ul { margin: 0; padding-left: 18px; color: #57685d; font-size: 0.74rem; line-height: 1.6; }
+.disease-treatment li + li { margin-top: 5px; }
+.disease-medicine-guidance { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef1ed; }
+.disease-medicine-guidance strong { display: flex; align-items: center; gap: 7px; color: #8b582e; font-size: 0.76rem; }
+.disease-medicine-guidance p { margin: 6px 0 0; color: #5f6e64; font-size: 0.73rem; line-height: 1.6; }
+.disease-product-search { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 11px 12px; border: 1px solid #e2eae3; border-radius: 4px; background: #f8faf7; }
+.disease-product-search > div { display: flex; flex-direction: column; gap: 3px; }
+.disease-product-search > div strong { color: var(--disease-ink); font-size: 0.74rem; }
+.disease-product-search > div span { color: #7b897f; font-size: 0.66rem; line-height: 1.4; }
+.disease-product-search a { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 6px; padding: 8px 10px; border-radius: 4px; background: var(--disease-green); color: white; font-size: 0.68rem; font-weight: 700; text-decoration: none; }
+.disease-product-search a:hover { background: #1d583c; }
+.disease-safety-note { margin: 12px 0 0; color: #8a6f50; font-size: 0.68rem; line-height: 1.55; }
+.disease-source-link { display: inline-block; margin-top: 9px; color: var(--disease-green); font-size: 0.68rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.disease-disclaimer { margin: 18px 0 0; padding: 11px 12px; border-left: 2px solid #d48b51; background: #fbf5ee; color: #786e60; font-size: 0.7rem; line-height: 1.55; }
+.disease-footer { margin-top: 22px; color: #8b9a90; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.11em; text-align: right; }
+
+@keyframes disease-spin { to { transform: rotate(360deg); } }
+@keyframes disease-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 720px) {
+  .disease-layout { width: min(540px, calc(100% - 28px)); padding-top: 36px; }
+  .disease-heading { margin-bottom: 23px; }
+  .disease-heading h1 { font-size: 2.55rem; }
+  .disease-heading p { font-size: 0.88rem; }
+  .disease-workspace { grid-template-columns: 1fr; gap: 13px; }
+  .disease-upload-panel, .disease-result-panel { padding: 19px; }
+  .disease-dropzone { min-height: 225px; }
+  .disease-empty-state { min-height: 205px; }
+  .disease-product-search { align-items: flex-start; flex-direction: column; }
+  .disease-footer { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disease-layout, .disease-result-content { animation: none; }
+  .disease-spinner { animation-duration: 2s; }
+}

@@ -1,0 +1,251 @@
+/* ------------------------------------------------------------------ */
+/*  Add these to your existing stylesheet (next to .dashboard-shell,  */
+/*  .dashboard-card, etc). Adjust colors/spacing to match your theme. */
+/* ------------------------------------------------------------------ */
+
+.dashboard-body {
+  display: flex;
+  flex: 1;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  border-bottom: 1px solid #e5e7e0;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar-logo {
+  font-size: 20px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 24px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #4b5348;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.navbar-links a:hover {
+  color: #1f6d3a;
+}
+
+.navbar-login-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.navbar-user:hover {
+  background: #f4f6f2;
+}
+
+.navbar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1f6d3a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.navbar-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.navbar-user-info span {
+  font-size: 12px;
+  color: #7a8479;
+}
+
+.navbar-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7e0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  overflow: hidden;
+}
+
+.navbar-dropdown a,
+.navbar-dropdown button {
+  padding: 10px 14px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 14px;
+  text-decoration: none;
+  color: #2b2f2a;
+  cursor: pointer;
+}
+
+.navbar-dropdown a:hover,
+.navbar-dropdown button:hover {
+  background: #f4f6f2;
+}
+
+/* Weather */
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.weather-current strong {
+  font-size: 36px;
+}
+
+.weather-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #7a8479;
+  margin-top: 6px;
+}
+
+.weather-forecast {
+  display: flex;
+  gap: 14px;
+}
+
+.weather-forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  background: #f4f6f2;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.weather-icon {
+  font-size: 18px;
+}
+
+/* Market prices */
+.market-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.market-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f9faf7;
+  border-radius: 10px;
+}
+
+.market-crop {
+  display: flex;
+  flex-direction: column;
+}
+
+.market-crop span {
+  font-size: 12px;
+  color: #7a8479;
+}
+
+.market-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.market-price span {
+  font-size: 12px;
+  color: #7a8479;
+}
+
+.market-change {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+}
+
+.market-change.up {
+  color: #1f8a4c;
+}
+
+.market-change.down {
+  color: #c0392b;
+}
+
+/* Government schemes */
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.scheme-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: #f9faf7;
+  border-radius: 12px;
+}
+
+.scheme-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e6f2ea;
+  color: #1f6d3a;
+}
+
+.scheme-item p {
+  font-size: 13px;
+  color: #5c6357;
+}
